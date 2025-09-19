@@ -72,12 +72,20 @@ def npc_response():
                     "task": task,
                     "details": details
                 })
+            elif parsed_response.get("type") == "info":
+        # info 타입일 때는 info 내용만 반환
+                return jsonify({"reply": parsed_response.get("info", "")})
             elif parsed_response.get("type") == "query":
                 return jsonify({"reply": parsed_response["info"]})
+            else:
+                # JSON이지만 예상된 타입이 아닌 경우
+                return jsonify({"reply": npc_reply})
+            
         except json.JSONDecodeError:
-            # JSON 응답이 아닐 경우 처리
-            logging.error("Invalid JSON format in AI response.")
-            return jsonify({"error": "Invalid AI response format.", "details": npc_reply}), 500
+            # JSON 응답이 아닐 경우 일반 텍스트로 처리
+            logging.warning("AI returned non-JSON response, treating as plain text.")
+            return jsonify({"reply": npc_reply})
+        
     except openai.error.OpenAIError as e:
         logging.error(f"OpenAI API Error: {e}")
         return jsonify({"error": "OpenAI API error", "details": str(e)}), 500
