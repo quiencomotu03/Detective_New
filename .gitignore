@@ -1,0 +1,50 @@
+@"
+# Environment files
+*.env
+.env
+Python/AI_Python/.env
+
+# AI model files
+Python/AI_Python/models/
+*.bin
+*.pt
+*.pth
+*.onnx
+*.h5
+*.pb
+*.safetensors
+
+# Large binary files
+*.uasset
+*.umap
+
+# Content folder (except source code)
+Content/
+!Content/**/*.cpp
+!Content/**/*.h
+!Content/**/*.cs
+
+# Build folders
+Binaries/
+Build/
+Saved/
+Intermediate/
+DerivedDataCache/
+
+# Visual Studio files
+.vs/
+*.sln
+*.suo
+*.user
+*.vcxproj.user
+
+# IDE files
+.idea/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+*.log
+*.DotSettings.user
+"@ | Out-File -FilePath .gitignore -Encoding UTF8
